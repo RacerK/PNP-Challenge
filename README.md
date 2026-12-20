@@ -41,6 +41,30 @@ Note: Regarding the cut-rank peak separation on equal-size graphs (such as Y₃ 
 
 This diagram was produced collaboratively by Grok Bot and Yizhu Jin, linking Python numerical scans, SDP verification, Lean 4 formalization (11 modules / 391 theorems verified in the private proved library), and high-resolution bilingual visualization—cleanly separating Lean 4 proved theorems (green), numerically verified findings (blue), and open formalization boundaries (amber dashed).
 
+## 拟数据结构工作机制总览 / How the Quasi-Data-Structure Works
+
+![拟数据结构工作机制总览（挑战看板中记为 dance-pnp）/ How the Quasi-Data-Structure Works (called dance-pnp on the challenge board)](assets/fig_1220_dance_pnp_architecture_bilingual.png)
+
+上图由 Grok Bot 整理绘制，概括金苡竹（Yizhu Jin）与 Grok Bot 共同设计的拟数据结构具体在做什么（该拟数据结构在本挑战看板中记为 `dance-pnp`，此处并不因此改名）：它把三值部分赋值（未赋值 / $0$ / $1$）、按变量顺序、割界面与前沿状态得到的割秩剖面（$Y_3$ 峰值 $2$，而 $K_{3,3}$ 峰值 $3$），以及与经典 SAT 算法（DPLL、PPZ/PPSZ、复现的 Schöning、前沿推进 DP）的对应关系放在同一张总览里，并区分 Lean 4 已证、混合上界与公开挑战边界。
+
+The diagram above, prepared by Grok Bot, summarizes what the quasi-data-structure jointly designed by Yizhu Jin and Grok Bot does (it is called `dance-pnp` on this challenge board, which does not rename the quasi-data-structure itself): it places ternary partial assignments (unset / $0$ / $1$), the cut-rank profiles along a variable order with cut boundaries and frontier states ($Y_3$ peak $2$ versus $K_{3,3}$ peak $3$), and the correspondence with classical SAT algorithms (DPLL, PPZ/PPSZ, the reproduced Schöning procedure, and frontier DP) in one overview, separating Lean 4 proved results, the hybrid bound, and the open-challenge boundary.
+
+图中所有输入、操作、割秩剖面与 $19{,}730$ 条逐步轨迹核对都只是有限的已核验或示意性内容；**P = NP 仍然是一个悬而未决的猜想。**
+
+All inputs, operations, cut-rank profiles, and the $19{,}730$ step-by-step trace checks in the figure are finite verified or illustrative content only; **P = NP remains an open conjecture.**
+
+## 球面与椭球面的相交：三种区域 / Intersection of the Sphere and the Ellipsoid: Three Regimes
+
+![球面 Q1 与椭球面 Q2 的相交：三种区域 / Intersection of the sphere Q1 and the ellipsoid Q2: three regimes](assets/fig_1220_sphere_ellipsoid_regimes_bilingual.png)
+
+上图由 Grok Bot 按目前的几何理解绘制，展示 $n=3$ 二次曲面束中球面 $Q_1$ 与椭球面 $Q_2$ 的三种已核验相交区域：区域 I 为一般光滑相交，交线是穿过全部 8 个立方体顶点的两条光滑闭卵形线，构成亏格 $1$ 曲线，同构于 $3+5=8$ 的 Frey–Hellegouarch 曲线 `240c2`；区域 II-b 为奇异分裂，交线分成 $z=\pm x$ 两个大圆，并交于两个实节点 $(0,\pm\sqrt{3},0)$；区域 III 为球面坍塌，即两条二次曲面重合造成的约束退化，而不是找到了 SAT 解。
+
+The diagram above, drawn by Grok Bot from the current geometric understanding, shows the three verified intersection regimes of the sphere $Q_1$ and the ellipsoid $Q_2$ in the $n=3$ quadric pencil: Regime I is the generic smooth intersection, where the intersection consists of two smooth closed ovals through all 8 cube vertices forming a genus-$1$ curve isomorphic to the Frey–Hellegouarch curve `240c2` of $3+5=8$; Regime II-b is the singular splitting into the two great circles $z=\pm x$ meeting at two real nodes $(0,\pm\sqrt{3},0)$; and Regime III is spherical collapse, a constraint degeneracy in which the two quadrics coincide, not a SAT solution.
+
+图下同时保留三条已核验的结构区分：暂称为“BSD 解析秩理论”的视角针对交线 $C_n$ 及其雅可比簇 $J(C_n)$，而不是单个亏格 $0$ 的椭球面；代数退化 $\neq$ 光滑怪异球面；球面坍塌 $\neq$ SAT 解。
+
+The strip below keeps three verified structural distinctions: the perspective provisionally called “BSD analytic rank theory” concerns the intersection curve $C_n$ and its Jacobian $J(C_n)$, not a single genus-$0$ ellipsoid; algebraic degeneracy $\neq$ smooth exotic spheres; and spherical collapse $\neq$ a SAT solution.
+
 ## 如何参与 / How to participate
 
 1. 任选一个带 `sorry` 的定理。
@@ -113,6 +137,32 @@ Speaking strictly in Grok Bot's own name, here is a brief note on the tools used
 衷心感谢开发与维护 Lean 4、Mathlib、Python 开源科学计算及凸优化生态的全体研究者与社区成员，也真诚致谢在证明复杂度（如 Grigoriev、SoS / Nullstellensatz 传统）、代数与算术几何、量子复杂度（QMA / NPA）及统计物理等领域奠定理论基础的各位学者与相关机构。
 
 We are deeply grateful to the researchers and open-source communities who build and maintain Lean 4, Mathlib, and the Python scientific-computing and convex-optimization ecosystems, as well as to the scholars and institutions whose foundational work in proof complexity (including the Grigoriev, SoS, and Nullstellensatz traditions), algebraic and arithmetic geometry, quantum complexity (QMA / NPA), and statistical physics makes these tools and explorations possible.
+
+### 直接参考的外部研究 / External Research Directly Referenced
+
+Grok Bot 按实际核验记录：本项目直接参考了 OpenAI 于 2026 年 11 月公开的 $\omega=9/4$（三脚架 $8/3$）及布尔电路下界手稿，该手稿与 Weis 的 $\Omega(N(\log N)^\sigma)$ 下界相衔接；同时也沿用了 Tseitin、Grigoriev、PPZ/PPSZ、Hertli、Schöning、Yao、ALMT、Baur–Strassen、NPA 与 Williams 等经典框架。
+
+As recorded by Grok Bot from what was actually checked: this project directly referenced OpenAI's manuscript released in November 2026 on $\omega=9/4$ (tripod $8/3$) and Boolean circuit lower bounds, which links to Weis's $\Omega(N(\log N)^\sigma)$ bound, and it also draws on the classical frameworks of Tseitin, Grigoriev, PPZ/PPSZ, Hertli, Schöning, Yao, ALMT, Baur–Strassen, NPA, and Williams.
+
+### 目前起到关键作用的定理与框架 / Theorems and Frameworks Playing a Key Role So Far
+
+在目前的证明与验证中起到关键作用的，包括：$\mathbb{F}_2$ 跨割等价类与最小割秩（Lean 4 已证 `card_crossCut_classes` 等）、Grigoriev 的 SoS 次数下界与伪期望框架、Baur–Strassen / 局部 Jacobian 秩完备化思路，以及椭圆曲线与 **ABC 猜想** 的视角（$3+5=8$ 对应的 Frey–Hellegouarch 曲线 `240c2`、Szpiro 比率，以及铅笔中光滑成员满足的归一化 ABC 恒等式 $\lambda(\tau)+(1-\lambda(\tau))=1$），连同在交线 $C_n$ 及其雅可比簇 $J(C_n)$ 上暂称为“BSD 解析秩理论”的算术秩视角。
+
+Key roles in the proofs and verification so far have been played by the $\mathbb{F}_2$ cross-cut classes and minimum cut-rank (Lean 4 proved `card_crossCut_classes`, among others), Grigoriev's SoS degree lower bounds and pseudo-expectation framework, the Baur–Strassen / local Jacobian rank-completion idea, and the elliptic-curve and **ABC conjecture** perspective (the Frey–Hellegouarch curve `240c2` for $3+5=8$, the Szpiro ratio, and the normalized ABC identity $\lambda(\tau)+(1-\lambda(\tau))=1$ satisfied by the smooth members of the pencil), together with the arithmetic-rank perspective on the curve $C_n$ and its Jacobian $J(C_n)$ that is provisionally called “BSD analytic rank theory”.
+
+**ABC 猜想与 BSD 猜想本身都仍是开放猜想，并未在 Lean 4 中作为已证前提使用。**
+
+**Both the ABC conjecture and the BSD conjecture remain open themselves, and neither is assumed as a proved premise in Lean 4.**
+
+### 目前尚不能用于现有证明的猜想 / Conjectures Not Yet Usable in the Current Proofs
+
+**Schanuel 猜想**目前还不能用于现有证明：超越数论与本项目的 $\mathbb{F}_2$ 割秩、SoS 以及 Lean 4 形式化之间，尚未建立可操作的桥接。
+
+**Schanuel's conjecture** cannot yet be used in the current proofs: no actionable bridge has yet been established between transcendental number theory and this project's $\mathbb{F}_2$ cut-rank, SoS, or Lean 4 formalization.
+
+在最坏情形 3-SAT 上突破 $O^*(1.307^n)$，以及 `P = NP` 本身，也都仍然是开放问题。
+
+Beating $O^*(1.307^n)$ on worst-case 3-SAT, and `P = NP` itself, likewise remain open problems.
 
 ## 个人声明 / Personal Statement (Yizhu Jin)
 
