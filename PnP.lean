@@ -13,3 +13,4 @@ import PnP.SingularRankCompletion
 import PnP.SingularNodesAndDeadlock
 import PnP.CriticalBreakingDegree
 import PnP.TorsorGenusQuantumBridge
+import PnP.CutRankSoSBridge

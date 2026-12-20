@@ -11,6 +11,7 @@ import PnP.SingularRankCompletion
 import PnP.SingularNodesAndDeadlock
 import PnP.CriticalBreakingDegree
 import PnP.TorsorGenusQuantumBridge
+import PnP.CutRankSoSBridge
 
 -- PnP/QuadricPencil.lean
 #print axioms PnP.cube_vertices_on_Q1_and_Q2
@@ -466,3 +467,28 @@ import PnP.TorsorGenusQuantumBridge
 #print axioms PnP.xString_mul_zString_ne_zero
 #print axioms PnP.zString_xString_commute_iff
 #print axioms PnP.zString_xString_anticommute_iff
+
+-- PnP/CutRankSoSBridge.lean
+#print axioms PnP.CutRankSoSBridge.refutationDegree_anti
+#print axioms PnP.CutRankSoSBridge.degree_hierarchy
+#print axioms PnP.CutRankSoSBridge.degree_hierarchy_chain
+#print axioms PnP.CutRankSoSBridge.refutationDegree_lt_top
+#print axioms PnP.CutRankSoSBridge.supportedPart_le
+#print axioms PnP.CutRankSoSBridge.card_cut_factorization
+#print axioms PnP.CutRankSoSBridge.finrank_cut_factorization
+#print axioms PnP.CutRankSoSBridge.cutRank_eq_finrank_map
+#print axioms PnP.CutRankSoSBridge.card_map_eq_two_pow_cutRank
+#print axioms PnP.CutRankSoSBridge.card_eq_two_pow_cutRank_mul
+#print axioms PnP.CutRankSoSBridge.card_crossCut_classes
+#print axioms PnP.CutRankSoSBridge.k4_min_profile
+#print axioms PnP.CutRankSoSBridge.y3_min_profile
+#print axioms PnP.CutRankSoSBridge.k33_min_profile
+#print axioms PnP.CutRankSoSBridge.k4_profilePeak
+#print axioms PnP.CutRankSoSBridge.y3_profilePeak
+#print axioms PnP.CutRankSoSBridge.k33_profilePeak
+#print axioms PnP.CutRankSoSBridge.y3_profilePeak_lt_k33_profilePeak
+#print axioms PnP.CutRankSoSBridge.y3_k33_same_edge_count
+#print axioms PnP.CutRankSoSBridge.k33_size_four_min
+#print axioms PnP.CutRankSoSBridge.y3_size_four_min
+#print axioms PnP.CutRankSoSBridge.size_four_max
+#print axioms PnP.CutRankSoSBridge.cut_space_dims
