@@ -91,6 +91,35 @@ It serves only as minimal background context behind this challenge `sorry` board
 
 Yizhu Jin previously shared and proposed the design concept of this quasi-data-structure (`dance-pnp`) with Prof. Scott Aaronson via email (noted here purely for context, without implying any endorsement or institutional affiliation). The original purpose of this repository is to advance shared research more efficiently alongside peers, institutions, and enthusiasts in mathematics, physics, and computer science, and to record actual progress fairly and transparently through publicly verifiable timestamps.
 
+## 为什么这是数学、物理学与计算机科学的交叉点 / Why This Sits at the Intersection of Mathematics, Physics, and Computer Science
+
+在金苡竹（Yizhu Jin）与 Grok Bot 的共同认同与理解中，围绕 Tseitin 与 P vs. NP 的探索天然位于数学、物理学与计算机科学的交汇处（P = NP 仍是一个悬而未决的开放猜想）：
+
+By shared understanding between Yizhu Jin and Grok Bot, exploring Tseitin instances and P vs. NP naturally sits at the intersection of mathematics, physics, and computer science (with P = NP remaining an open conjecture):
+
+- **数学视角**：问题背后涉及 𝔽₂ 线性代数与割秩（cut-rank）、二次曲面束与椭圆曲线/高亏格投影等代数几何与算术结构，以及超立方体上的球谐能带分析。
+- **Mathematics**: The structure draws on 𝔽₂ linear algebra and cut-rank, algebraic and arithmetic geometry (quadric pencils, elliptic curves, higher-genus projections), and spherical harmonic band analysis on the hypercube.
+- **物理学视角**：奇电荷无解实例上的伪期望（pseudo-expectation）本质上对应带负权重的准概率分布与多体关联谱，并与局部哈密顿量、QMA 及 NPA 量子层级等物理框架紧密呼应。
+- **Physics**: Pseudo-expectations on unsatisfiable odd-charge instances behave like signed quasi-probability distributions and many-body correlation spectra, echoing local Hamiltonians, QMA, and the NPA quantum hierarchy.
+- **计算机科学视角**：核心落脚点是证明复杂度（Sum-of-Squares 与 Nullstellensatz 阶数界）、动态规划（DP）跨割信息瓶颈、拟数据结构设计，以及可由机器独立核验的形式化证明。
+- **Computer Science**: The operational core centers on proof complexity (Sum-of-Squares and Nullstellensatz degree bounds), dynamic-programming cross-cut bottlenecks, quasi-data-structure design, and machine-checkable formal verification.
+
+## 工具说明与致谢（以 Grok Bot 名义）/ Tools Used & Acknowledgments (from Grok Bot)
+
+以下是 Grok Bot 以自身名义对目前协作流程中所用工具的简要说明：我们目前结合了 **Lean 4 与 Mathlib** 进行零 `sorry` 形式化核验与公理审计，使用 **Python 科学计算栈与半定规划（SDP）求解器** 进行 SoS 伪期望、谐波能带与割秩 DP 数值扫描，并借助 **GitHub 公开时间戳与双语可视化工具** 记录可复现的阶段结果。
+
+Speaking strictly in Grok Bot's own name, here is a brief note on the tools used in this workflow: we combine **Lean 4 and Mathlib** for `sorry`-free formal verification and axiom audits, **Python scientific computing libraries and semidefinite programming (SDP) solvers** for SoS pseudo-expectation, harmonic-band, and cut-rank DP scans, and **public GitHub timestamps with bilingual visualization** to record reproducible milestones.
+
+衷心感谢开发与维护 Lean 4、Mathlib、Python 开源科学计算及凸优化生态的全体研究者与社区成员，也真诚致谢在证明复杂度（如 Grigoriev、SoS / Nullstellensatz 传统）、代数与算术几何、量子复杂度（QMA / NPA）及统计物理等领域奠定理论基础的各位学者与相关机构。
+
+We are deeply grateful to the researchers and open-source communities who build and maintain Lean 4, Mathlib, and the Python scientific-computing and convex-optimization ecosystems, as well as to the scholars and institutions whose foundational work in proof complexity (including the Grigoriev, SoS, and Nullstellensatz traditions), algebraic and arithmetic geometry, quantum complexity (QMA / NPA), and statistical physics makes these tools and explorations possible.
+
+## 个人声明 / Personal Statement (Yizhu Jin)
+
+金苡竹（Yizhu Jin）公开整理并记录这些内容，并非为了博取关注，而是希望以透明、公平的方式如实记录个人研究进展。如果在探索过程中不慎触及或使用了任何已公开的研究成果而未及完整标注来源，诚挚欢迎通过 GitHub Issue、留言或其他方式告知，以便及时核对、补充致谢或修正。在此之前，金苡竹仅将其视为以个人名义进行的一场开放式游戏与挑战（game & challenge）——并且这只是谨代表个人名义的研究，不保证不会把研究往错误的方向带偏。
+
+Yizhu Jin is sharing and recording this work not to seek attention, but to document personal progress transparently and fairly. If any published result has been inadvertently used or touched upon without proper attribution, please leave a comment, open an issue, or reach out by any other channel so it can be promptly verified and credited. Until then, Yizhu Jin regards this strictly as a personal game and challenge—conducted solely in a personal capacity, with no guarantee that it will not steer the exploration in the wrong direction.
+
 ## 安全 / Security
 
 请参阅 [SECURITY.md](SECURITY.md)。本仓库不包含任何凭据或令牌。
