@@ -1,0 +1,17 @@
+# Lake / Lean build artifacts
+.lake/
+build/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+lakefile.olean
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
