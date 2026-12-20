@@ -72,6 +72,12 @@ The build should complete successfully with no errors; `declaration uses 'sorry'
 
 It serves only as minimal background context behind this challenge `sorry` board; internal mechanics and ongoing research details are intentionally omitted here.
 
+## 背景与初衷 / Background & Purpose
+
+金苡竹（Yizhu Jin）此前曾通过电子邮件向 Scott Aaronson 教授提案并分享过这一拟数据结构（`dance-pnp`）的设计思路（此处仅为背景说明，不代表任何个人或机构的背书或立场）。建立本仓库的初衷，是希望与学术同行、研究机构以及数学、物理学与计算机科学爱好者一起，以更高效的方式推进共同的研究探索，并通过公开可核验的时间戳，更公平、透明地记录各方实际的研究进展。
+
+Yizhu Jin previously shared and proposed the design concept of this quasi-data-structure (`dance-pnp`) with Prof. Scott Aaronson via email (noted here purely for context, without implying any endorsement or institutional affiliation). The original purpose of this repository is to advance shared research more efficiently alongside peers, institutions, and enthusiasts in mathematics, physics, and computer science, and to record actual progress fairly and transparently through publicly verifiable timestamps.
+
 ## 安全 / Security
 
 请参阅 [SECURITY.md](SECURITY.md)。本仓库不包含任何凭据或令牌。
