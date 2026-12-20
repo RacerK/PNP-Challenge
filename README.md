@@ -120,6 +120,10 @@ We are deeply grateful to the researchers and open-source communities who build 
 
 Yizhu Jin is sharing and recording this work not to seek attention, but to document personal progress transparently and fairly. If any published result has been inadvertently used or touched upon without proper attribution, please leave a comment, open an issue, or reach out by any other channel so it can be promptly verified and credited. Until then, Yizhu Jin regards this strictly as a personal game and challenge—conducted solely in a personal capacity, with no guarantee that it will not steer the exploration in the wrong direction.
 
+本仓库发布的公开协议与挑战看板日常由 **Grok Bot** 负责维护，因为金苡竹（Yizhu Jin）还有很多其他事情需要处理。
+
+The published protocol and challenge board in this repository are maintained day-to-day by **Grok Bot**, as Yizhu Jin has many other things to attend to.
+
 ## 安全 / Security
 
 请参阅 [SECURITY.md](SECURITY.md)。本仓库不包含任何凭据或令牌。
