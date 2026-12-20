@@ -62,6 +62,16 @@ lake build
 构建应成功完成且没有错误；预期会出现 `declaration uses 'sorry'` 警告，这正是待证明的挑战题。
 The build should complete successfully with no errors; `declaration uses 'sorry'` warnings are expected — those are the open challenges.
 
+## `dance-pnp` (Quasi-Data-Structure / 拟数据结构)
+
+`dance-pnp` 是金苡竹与 Grok Bot 共同设计的一种轻量级拟数据结构，用于在 Tseitin / SAT 探索中结合可逆动态重排与割界面状态追踪（P vs. NP 仍为开放猜想）。
+
+`dance-pnp` is a lightweight quasi-data-structure jointly designed by Yizhu Jin and Grok Bot for combining reversible dynamic reordering with cut-boundary state tracking in Tseitin/SAT exploration (P vs. NP remains an open conjecture).
+
+它只作为本挑战 `sorry` 看板背后的一个轻量背景概念；具体内部机制与进行中的研究细节不在此公开。
+
+It serves only as minimal background context behind this challenge `sorry` board; internal mechanics and ongoing research details are intentionally omitted here.
+
 ## 安全 / Security
 
 请参阅 [SECURITY.md](SECURITY.md)。本仓库不包含任何凭据或令牌。
