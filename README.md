@@ -1,8 +1,8 @@
 # P vs. NP / Tseitin Challenge — Public Lean 4 `sorry` Board
 
-这是 P vs. NP / Tseitin 挑战的公开 **Lean 4 `sorry` 面板**分支：这里收录了全部 10 个模块（外加一个公理审计文件 `PnP/Audit.lean`）中每一条定理的**陈述**，但所有证明都被替换成了 `sorry`。
+这是 P vs. NP / Tseitin 挑战的公开 **Lean 4 `sorry` 面板**分支：这里收录了全部 11 个模块（外加一个公理审计文件 `PnP/Audit.lean`）中每一条定理的**陈述**，但所有证明都被替换成了 `sorry`。
 
-This is the public **Lean 4 `sorry` board** branch of the P vs. NP / Tseitin challenge: it contains the **statements** of every theorem across all 10 modules (plus the axiom-audit file `PnP/Audit.lean`), with every proof replaced by `sorry`.
+This is the public **Lean 4 `sorry` board** branch of the P vs. NP / Tseitin challenge: it contains the **statements** of every theorem across all 11 modules (plus the axiom-audit file `PnP/Audit.lean`), with every proof replaced by `sorry`.
 
 > **P = NP 仍然是一个悬而未决的猜想。** 本面板中的任何内容都不声称证明或否定 P = NP，也不声称分离任何复杂度类；这些文件只是关于具体代数、组合与有限恒等式的 Lean 4 陈述。
 >
@@ -22,11 +22,16 @@ This is the public **Lean 4 `sorry` board** branch of the P vs. NP / Tseitin cha
 | `PnP/SingularNodesAndDeadlock.lean` | H：奇异节点与子句级 2×2 (K, S) 死锁 / Singular nodes and clause-level 2×2 (K, S) deadlock | 28 |
 | `PnP/CriticalBreakingDegree.lean` | I：临界破缺次数 d\*、伪期望阻碍、Tseitin 奇偶阻碍 / Critical breaking degree d\*, pseudo-expectation and Tseitin parity obstructions | 31 |
 | `PnP/TorsorGenusQuantumBridge.lean` | J：挠子–亏格–量子桥、2-下降像、Tseitin 正合列、Pauli 恒等式 / Torsor–genus–quantum bridge, 2-descent image, Tseitin exact sequence, Pauli identities | 83 |
-| **合计 / Total** | | **368** |
+| `PnP/CutRankSoSBridge.lean` | K：SoS–割秩–谐波桥、d_pos^cube ≤ d_SoS ≤ d_NS、𝔽₂ 跨割等价类计数、Y₃ 与 K_{3,3} 割秩峰值分离 / SoS–cut-rank–harmonic bridge, d_pos^cube ≤ d_SoS ≤ d_NS, 𝔽₂ cross-cut class count, Y₃ vs. K_{3,3} cut-rank peak separation | 23 |
+| **合计 / Total** | | **391** |
 
 除定理外，少数用于陈述定理的定义性证明义务（3 个 `instance`、`tseitinBoundary` 的同态律、椭圆曲线点的落在曲线上的旁证）同样被替换为 `sorry`。
 
 Apart from the theorems, a few definitional proof obligations needed to state them (3 `instance`s, the homomorphism laws of `tseitinBoundary`, and the on-curve side proofs of elliptic-curve points) are likewise replaced by `sorry`.
+
+说明：关于同规模图（如 Y₃ 与 K_{3,3}）上的割秩峰值分离以及谐波能带分叉与 SoS 阶数的差异，金苡竹（Yizhu Jin）目前也尚未完全明白为什么会出现这种现象；所有新增定理的证明同样已全部替换为 `sorry`，欢迎数学、物理学与计算机科学同行及爱好者共同探索。
+
+Note: Regarding the cut-rank peak separation on equal-size graphs (such as Y₃ and K_{3,3}) and the divergence between harmonic band splits and SoS degree, Yizhu Jin has not yet fully understood why this happens; all proofs for the new theorems have likewise been replaced with `sorry`, and peers and enthusiasts across mathematics, physics, and computer science are welcome to explore it together.
 
 ## 如何参与 / How to participate
 
