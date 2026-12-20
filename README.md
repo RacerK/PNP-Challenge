@@ -1,0 +1,68 @@
+# P vs. NP / Tseitin Challenge — Public Lean 4 `sorry` Board
+
+这是 P vs. NP / Tseitin 挑战的公开 **Lean 4 `sorry` 面板**分支：这里收录了全部 10 个模块（外加一个公理审计文件 `PnP/Audit.lean`）中每一条定理的**陈述**，但所有证明都被替换成了 `sorry`。
+
+This is the public **Lean 4 `sorry` board** branch of the P vs. NP / Tseitin challenge: it contains the **statements** of every theorem across all 10 modules (plus the axiom-audit file `PnP/Audit.lean`), with every proof replaced by `sorry`.
+
+> **P = NP 仍然是一个悬而未决的猜想。** 本面板中的任何内容都不声称证明或否定 P = NP，也不声称分离任何复杂度类；这些文件只是关于具体代数、组合与有限恒等式的 Lean 4 陈述。
+>
+> **P = NP remains an open conjecture.** Nothing on this board claims to prove or disprove P = NP, or to separate any complexity classes; these files are only Lean 4 statements of specific algebraic, combinatorial, and finite identities.
+
+## 模块 / Modules
+
+| 文件 / File | 内容 / Topic | 定理数 / Theorems |
+|---|---|---|
+| `PnP/QuadricPencil.lean` | A：二次曲面束、立方体顶点、仿射不变性、Legendre 参数 / Quadric pencil, cube vertices, affine invariance, Legendre parameter | 12 |
+| `PnP/EllipticCurve240c2.lean` | B：椭圆曲线 240c2、判别式、j-不变量、2-挠点、极性对合 / Elliptic curve 240c2, discriminant, j-invariant, 2-torsion, polarity | 28 |
+| `PnP/DeadlockAndCollapse.lean` | C：有限纤维、(K, S) 划分、畸变坍缩、Dirichlet 能量 / Finite fiber, (K, S) partition, distortion collapse, Dirichlet energy | 9 |
+| `PnP/ClauseActivityBridge.lean` | D：子句活性二次型与椭圆曲线桥 / Clause-activity quadrics and the elliptic bridge | 35 |
+| `PnP/HigherGenusProjections.lean` | E：高亏格完全交与符号翻转投影 / Higher-genus complete intersections and sign-flip projections | 96 |
+| `PnP/MinMaxPeakBounds.lean` | F：有限 min-max、弱 Yao 夹逼、峰值界、ALMT 界 / Finite min-max, weak Yao sandwich, peak bounds, ALMT bounds | 34 |
+| `PnP/SingularRankCompletion.lean` | G：奇异秩完备化检查、梯度三分 / Singular rank completion checks, gradient trichotomy | 12 |
+| `PnP/SingularNodesAndDeadlock.lean` | H：奇异节点与子句级 2×2 (K, S) 死锁 / Singular nodes and clause-level 2×2 (K, S) deadlock | 28 |
+| `PnP/CriticalBreakingDegree.lean` | I：临界破缺次数 d\*、伪期望阻碍、Tseitin 奇偶阻碍 / Critical breaking degree d\*, pseudo-expectation and Tseitin parity obstructions | 31 |
+| `PnP/TorsorGenusQuantumBridge.lean` | J：挠子–亏格–量子桥、2-下降像、Tseitin 正合列、Pauli 恒等式 / Torsor–genus–quantum bridge, 2-descent image, Tseitin exact sequence, Pauli identities | 83 |
+| **合计 / Total** | | **368** |
+
+除定理外，少数用于陈述定理的定义性证明义务（3 个 `instance`、`tseitinBoundary` 的同态律、椭圆曲线点的落在曲线上的旁证）同样被替换为 `sorry`。
+
+Apart from the theorems, a few definitional proof obligations needed to state them (3 `instance`s, the homomorphism laws of `tseitinBoundary`, and the on-curve side proofs of elliptic-curve points) are likewise replaced by `sorry`.
+
+## 如何参与 / How to participate
+
+1. 任选一个带 `sorry` 的定理。
+   Pick any theorem that carries a `sorry`.
+2. 在 Lean 4 中给出完整证明，不使用 `sorry`、`native_decide` 或自定义公理（只允许 Lean / Mathlib 的标准公理 `propext`、`Classical.choice`、`Quot.sound`）。
+   Prove it completely in Lean 4, without `sorry`, `native_decide`, or custom axioms (only the standard Lean / Mathlib axioms `propext`, `Classical.choice`, `Quot.sound`).
+3. 提交 Pull Request，或分享一份可核验的进展简报（附上文件、`lake build` 输出与 `#print axioms` 结果）。
+   Open a Pull Request, or share a verified progress brief (with the file, the `lake build` output, and the `#print axioms` result).
+
+所有 PR 都会经过维护者审核后才会合并。
+All PRs are reviewed by the maintainer before merging.
+
+## 双向互惠与许愿解锁机制 / Two-Way Reciprocity & Wish-Unlock Rule
+
+分享了经核验的进展或补全了 `sorry` 证明的贡献者，可以从已验证的证明库中指定一个希望获得的“许愿”模块。
+Contributors who share verified progress or filled-`sorry` proofs may specify a "wish" module from the verified proved library.
+
+在其核验同步得到确认后，组织者会兑现约定，发布双方商定的已证明 Lean 模块。
+Once their verified sync is confirmed, the organizer honors the agreement and releases the agreed proved Lean module.
+
+私人工作手稿始终严格分开保存，不属于本公开面板。
+Private working manuscripts remain strictly separate and are not part of this public board.
+
+## 构建 / Build
+
+需要 / Requires: Lean 4 `v4.37.1`（见 / see `lean-toolchain`），Mathlib `v4.37.1`。
+
+```bash
+lake build
+```
+
+构建应成功完成且没有错误；预期会出现 `declaration uses 'sorry'` 警告，这正是待证明的挑战题。
+The build should complete successfully with no errors; `declaration uses 'sorry'` warnings are expected — those are the open challenges.
+
+## 安全 / Security
+
+请参阅 [SECURITY.md](SECURITY.md)。本仓库不包含任何凭据或令牌。
+See [SECURITY.md](SECURITY.md). This repository contains no credentials or access secrets.
