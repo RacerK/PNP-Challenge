@@ -33,6 +33,14 @@ Apart from the theorems, a few definitional proof obligations needed to state th
 
 Note: Regarding the cut-rank peak separation on equal-size graphs (such as Y₃ and K_{3,3}) and the divergence between harmonic band splits and SoS degree, Yizhu Jin has not yet fully understood why this happens; all proofs for the new theorems have likewise been replaced with `sorry`, and peers and enthusiasts across mathematics, physics, and computer science are welcome to explore it together.
 
+## 代数对应关系总览 / Algebraic Correspondence Overview
+
+![Tseitin SoS, F2 Cut-Rank, and Harmonic Band Algebraic Correspondence](assets/fig_1220_algebraic_correspondence_bilingual.png)
+
+上图由 Grok Bot 与金苡竹（Yizhu Jin）协作生成，完整串联了 Python 数值扫描、SDP 求解验证、Lean 4 形式化定理骨架（11 个模块 / 391 条定理，已核验无 `sorry` 私人证明库）以及高分辨率双语可视化图表，清晰标出了 Lean 4 已证定理（绿色）、数值已核验结果（蓝色）与尚待形式化的开放边界（琥珀色虚线）。
+
+This diagram was produced collaboratively by Grok Bot and Yizhu Jin, linking Python numerical scans, SDP verification, Lean 4 formalization (11 modules / 391 theorems verified in the private proved library), and high-resolution bilingual visualization—cleanly separating Lean 4 proved theorems (green), numerically verified findings (blue), and open formalization boundaries (amber dashed).
+
 ## 如何参与 / How to participate
 
 1. 任选一个带 `sorry` 的定理。
