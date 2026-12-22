@@ -2,7 +2,7 @@
 
 # P vs. NP / Tseitin Challenge — Public Lean 4 `sorry` Board
 
-这是 P vs. NP / Tseitin 挑战的公开 **Lean 4 `sorry` 面板**。本面板收录了 **19 个精选公开模块（751 条定理陈述** 及公理审计文件 `PnP/Audit.lean`，所有证明体均替换为 `sorry`（私人已证零 `sorry` 证明库按双向互惠协议严格独立保存）。
+这是 P vs. NP / Tseitin 挑战的公开 **Lean 4 `sorry` 面板**。本面板收录了 **19 个精选公开模块（751 条定理陈述）** 及公理审计文件 `PnP/Audit.lean`，所有证明体均替换为 `sorry`（私人已证零 `sorry` 证明库按双向互惠协议严格独立保存）。
 
 This is the public **Lean 4 `sorry` board** for the P vs. NP / Tseitin challenge. It contains **19 selected public modules (751 theorem statements)** plus the axiom-audit file `PnP/Audit.lean`, with all proof bodies replaced by `sorry` (the private zero-`sorry` proved library is maintained separately under the Two-Way Reciprocity protocol).
 
