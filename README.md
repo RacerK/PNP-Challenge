@@ -56,18 +56,17 @@ The figure above summarizes, in six cards, the 6 core conclusions below that rel
 | `PnP/MinMaxPeakBounds.lean` | F：有限 min-max、弱 Yao 夹逼、峰值界、ALMT 界 / Finite min-max, weak Yao sandwich, peak & ALMT bounds | 34 |
 | `PnP/SingularRankCompletion.lean` | G：奇异秩完备化与梯度三分 / Singular rank completion and gradient trichotomy | 12 |
 | `PnP/SingularNodesAndDeadlock.lean` | H：奇异节点与子句级 2×2 死锁 / Singular nodes and clause-level 2×2 deadlock | 28 |
-| `PnP/CriticalBreakingDegree.lean` | I：临界破缺次数 $d^*$、伪期望与 Tseitin 奇偶阻碍 / Critical breaking degree $d^*$, pseudo-expectation & parity obstructions | 31 |
+| `PnP/CriticalBreakingDegree.lean` | I：临界破缺次数 $`d^*`$、伪期望与 Tseitin 奇偶阻碍 / Critical breaking degree $`d^*`$, pseudo-expectation & parity obstructions | 31 |
 | `PnP/TorsorGenusQuantumBridge.lean` | J：挠子–亏格–量子桥与 Pauli 恒等式 / Torsor–genus–quantum bridge and Pauli identities | 83 |
-| `PnP/CutRankSoSBridge.lean` | K：SoS–割秩–谐波桥与 $d_{\mathrm{pos}}^{\mathrm{cube}}\le d_{\mathrm{SoS}}\le d_{\mathrm{NS}}$ / SoS–cut-rank–harmonic bridge | 23 |
+| `PnP/CutRankSoSBridge.lean` | K：SoS–割秩–谐波桥与 $`d_{\mathrm{pos}}^{\mathrm{cube}}\le d_{\mathrm{SoS}}\le d_{\mathrm{NS}}`$ / SoS–cut-rank–harmonic bridge | 23 |
 | `PnP/YaoStrongEquality.lean` | L：精确 Yao 强等式与纯鞍点取等条件 / Exact Yao strong equality and pure-saddle criterion | 32 |
 | `PnP/VesicaChambersHorizontalStripBridge.lean` | AJ：水平带共形 Barvinok 与 Vesica 腔室 / Horizontal-strip conformal Barvinok & Vesica chambers | 47 |
 | `PnP/TutteIsingDualityBridge.lean` | AL：Tutte 平坦双曲线坍缩与 Ising Kramers–Wannier 对偶 / Tutte collapse & Ising KW duality | 48 |
-| `PnP/PlantedFisherCircleSeashellsBridge.lean` | AM：植入 Fisher 圆 $|1+z|=2^{1-1/\alpha}$ 与 $C_0$ 分圆锁定 / Planted Fisher circle vs. $C_0$ locking | 46 |
-| `PnP/JVWComplexSpecialPointsJonesBridge.lean` | AN：JVW 复数 P-时间孤岛、$\mathbb{F}_2/\mathbb{F}_3$ 高斯和与 Jones $xy=1$ / JVW complex P-time islands & Jones $xy=1$ | 47 |
+| `PnP/PlantedFisherCircleSeashellsBridge.lean` | AM：植入 Fisher 圆 $`\lvert 1+z\rvert=2^{1-1/\alpha}`$ 与 $`C_0`$ 分圆锁定 / Planted Fisher circle vs. $`C_0`$ locking | 46 |
+| `PnP/JVWComplexSpecialPointsJonesBridge.lean` | AN：JVW 复数 P-时间孤岛、$`\mathbb{F}_2/\mathbb{F}_3`$ 高斯和与 Jones $`xy=1`$ / JVW complex P-time islands & Jones $`xy=1`$ | 47 |
 | `PnP/GreeneMacWilliamsTutteBridge.lean` | AO：一般 Greene 定理、MacWilliams = Tutte 对偶与 3-XORSAT 奇偶律 / Greene's theorem & 3-XORSAT parity law | 41 |
-| `PnP/QuantumArithmeticCircuitBoundsBridge.lean` | AP：量子稳定子扩张 $O^*(2^{0.2284\,t})$、Matchgate/SWAP、Ryser 与 Mignon–Ressayre / Quantum & arithmetic circuit bounds | 49 |
-| `PnP/BooleanCircuitsRazborovSmolenskyLMNBridge.lean` | AQ：Razborov–Smolensky $\mathbb{F}_2/\mathbb{F}_3$ 下界、$\mathbf{AC}^0[6]$ 前线与 LMN 谱集中 / Boolean circuit RS & LMN bounds | 50 |
-| **合计 / Total** | **19 个公开 `sorry` 模块（私人库另含其余零 `sorry` 模块）** | **751** |
+| `PnP/QuantumArithmeticCircuitBoundsBridge.lean` | AP：量子稳定子扩张 $`O^*(2^{0.2284\,t})`$、Matchgate/SWAP、Ryser 与 Mignon–Ressayre / Quantum & arithmetic circuit bounds | 49 |
+| `PnP/BooleanCircuitsRazborovSmolenskyLMNBridge.lean` | AQ：Razborov–Smolensky $`\mathbb{F}_2/\mathbb{F}_3`$ 下界、$`\mathbf{AC}^0[6]`$ 前线与 LMN 谱集中 / Boolean circuit RS & LMN bounds | 50 |
 
 ## 精选双语图示 / Selected Bilingual Figures
 
