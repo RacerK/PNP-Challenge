@@ -252,8 +252,8 @@ function val_query(n, p):
 <summary><strong>析出题解 / Walkthrough（展开查看数学模型与最优复杂度）</strong></summary>
 
 ##### 数学模型析出 / *Extracted Model*
-该规则即 **IEEE 754 Banker's Rounding（银行家舍入 / round-half-to-even）** 在任意进制与循环有理数上的推广。若构造精确分数 $`b^d`$ 与 $`b^p - 1`$，当 $`d`$ 或循环节长度 $`p`$ 达数千位时大整数开销会急剧膨胀。
-*This is **IEEE 754 Banker's Rounding (round-half-to-even)** generalized to arbitrary radices and repeating rationals. Materializing `Fraction` over $`b^d(b^p - 1)`$ blows up when $`d`$ or the cycle length is large.*
+该规则即 **IEEE 754 `round-half-to-even`（向偶舍入 / 四舍六入五成双）** 在任意进制与循环有理数上的推广。若构造精确分数 $`b^d`$ 与 $`b^p - 1`$，当 $`d`$ 或循环节长度 $`p`$ 达数千位时大整数开销会急剧膨胀。
+*This is **IEEE 754 `round-half-to-even` (round-half-to-even)** generalized to arbitrary radices and repeating rationals. Materializing `Fraction` over $`b^d(b^p - 1)`$ blows up when $`d`$ or the cycle length is large.*
 
 **零大整数、线性 $`O(|S| + d)`$ 流式判定**：
 1. **规范化全 $`(b-1)`$ 循环节**：若循环节全为最大数位 $`b-1`$（如十进制 `0.(9)`、三进制 `0.1(2)`），清空循环节并向前加 $`1`$ 传播进位，使每个数获得唯一标准展开。
