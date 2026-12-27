@@ -21,7 +21,7 @@
 | **3** | 潮汐星盘的残卷分量 / *Weights of the Tidal Astrolabe Scroll* | `problems/stage-03-tidal-astrolabe/` | Arbitrary $`k`$-th power span weight |
 | **4** | 抄经院的三重火漆秘匣 / *The Scriptorium's Threefold Wax-Seal Coffer* | `problems/stage-04-scriptorium-coffer/` | $`d`$ congruences, $`n, l, r \le 10^{18}`$ |
 | **5** | 偏心加隆的星纹卜盘 / *The Weighted Galleons of the Star-Etched Dish* | `problems/stage-05-weighted-galleons/` | $`n \le 10^5`$, arbitrary $`[L, R]`$ |
-| **6** | 折卷秘图的无声折痕 / *The Unfolded Creases of the Hidden Parchment* | `problems/stage-06-hidden-parchment/` | $`m \le 10^{18}`$, $`|P| \le 10^5`$ |
+| **6** | 折卷秘图的无声折痕 / *The Unfolded Creases of the Hidden Parchment* | `problems/stage-06-hidden-parchment/` | $`m \le 10^{18}`$, $`\lvert P \rvert \le 10^5`$ |
 | **7** | 青铜鹰环的不遇微光 / *The Bronze Eagle's Riddle of Uncrossing Lanterns* | `problems/stage-07-bronze-eagle/` | $`H, W \le 10^{18}`$ (mod 2) vs. odd prime |
 
 ### 一键编译与全量验证 / *One-Command Build & Verification*
@@ -170,13 +170,21 @@ function round_streaming(lit, base, d):
 
 #### 数学模型析出 / *Extracted Model*
 按值升序分批激活元素（相等值同批先全部激活再查询），元素 $`p`$ 的答案拆解为所有已激活下标 $`j`$ 对包含 $`\{j, p\}`$ 的子数组的贡献之和。用**二项式矩分解（Binomial Moment Decomposition）**把 $`(R-L+1)^k = ((R+1) - L)^k`$ 彻底分离变量：
+
 $$
+
 (R - L + 1)^k = \sum_{m=0}^{k} \binom{k}{m} (-1)^{k-m} (R + 1)^m L^{k-m}
+
 $$
+
 预处理前缀幂和 $`P_r(u) = \sum_{L=1}^{u} L^r`$ 与后缀幂和 $`Q_m(v) = \sum_{R=v}^{n} (R+1)^m`$，则每个 $`p`$ 的总贡献合并为极简卷积：
+
 $$
+
 \mathrm{ans}_k[p] = \sum_{m=0}^{k} \binom{k}{m} (-1)^{k-m} \left( Q_m(p) \sum_{\text{active } j \le p} P_{k-m}(j) + P_{k-m}(p) \sum_{\text{active } j > p} Q_m(j) \right)
+
 $$
+
 只需 $`2(k+1)`$ 棵轻盈的**树状数组（Fenwick Tree / BIT）**维护单点加与前缀和，彻底拆除冗余的多项式懒标记线段树，时间卡死 **$`O((k+1) n \log n)`$**、空间 $`O((k+1) n)`$！
 *Activating positions in non-decreasing value groups and expanding $`((R+1)-L)^k`$ separates $`L`$ and $`R`$ cleanly into prefix/suffix power sums $`P_r, Q_m`$. Lean **Fenwick trees (BITs)** answer every $`k`$-th power query in **$`O((k+1) n \log n)`$** time with zero lazy-propagation overhead.*
 
@@ -281,9 +289,13 @@ function solve_stage4(n, l, r, mods, feats, targets, mod):
 
 #### 数学模型析出 / *Extracted Model*
 这是**泊松二项分布（Poisson Binomial Distribution）**的概率生成函数展开问题：
+
 $$
+
 F(x) = \prod_{i=1}^{n} \big((1 - p_i) + p_i x\big)
+
 $$
+
 其中 $`[x^k] F(x)`$ 即恰好 $`k`$ 枚正面的概率。
 - **Level 1**：逐枚硬币做一阶线性卷积 DP，时间 $`O(n^2)`$、空间 $`O(n)`$。
 - **Level 2**：利用模数 $`998244353 = 119 \cdot 2^{23} + 1`$（原根 $`g = 3`$），采用**分治数论变换（Divide-and-Conquer NTT）**逐层两两合并多项式，整条概率谱在 **$`O(n \log^2 n)`$** 内一次展开，再 $`O(n)`$ 累加 $`[L, R]`$！
