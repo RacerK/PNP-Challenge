@@ -26,6 +26,10 @@
 | **6** | 折卷秘图的无声折痕 / *The Unfolded Creases of the Hidden Parchment* | [`problems/stage-06-hidden-parchment/`](problems/stage-06-hidden-parchment/) | $`m \le 10^{18}`$, $`\lvert P \rvert \le 10^5`$ |
 | **7** | 青铜鹰环的不遇微光 / *The Bronze Eagle's Riddle of Uncrossing Lanterns* | [`problems/stage-07-bronze-eagle/`](problems/stage-07-bronze-eagle/) | $`H, W \le 10^{18}`$ (mod 2) vs. odd prime |
 
+![Repository Language Loadout — RacerK/PNP-Challenge](assets/algo-showcase-language-chart.png)
+
+*仓库纯代码语言装备面板（按 GitHub Linguist 纯代码口径统计，不含文档与图片）。Repository code-only language loadout panel (GitHub Linguist code scope, excluding prose and images).*
+
 ### 一键编译与全量验证 / *One-Command Build & Verification*
 
 ```bash
@@ -465,9 +469,7 @@ function round_streaming(lit, base, d):
 
 *Translating the position on the calibration rack into a count: a weight stands before the weight from position $`p`$, or at its place, if and only if its reading does not exceed $`a[p]`$ (since $`p`$ is placed rightmost among equal readings, every equal reading is included). Hence*
 
-```math
-\mathrm{pos}(p, L, R) = \mathrm{rank}(p, L, R) := \lvert \{ j \in [L, R] : a[j] \le a[p] \} \rvert,
-```
+> $`\displaystyle \mathrm{pos}(p, L, R) = \mathrm{rank}(p, L, R) := \lvert \{ j \in [L, R] : a[j] \le a[p] \} \rvert,`$
 
 于是位置 $`p`$ 的分量为 $`\sum_{L \le p \le R} (R - L + 1)^k \cdot \mathrm{rank}(p, L, R)`$。
 
@@ -481,17 +483,13 @@ function round_streaming(lit, base, d):
 
 *The **binomial moment decomposition** separates $`L`$ and $`R`$ completely in $`(R - L + 1)^k = ((R+1) - L)^k`$:*
 
-```math
-(R - L + 1)^k = \sum_{m=0}^{k} \binom{k}{m} (-1)^{k-m} (R + 1)^m L^{k-m}
-```
+> $`\displaystyle (R - L + 1)^k = \sum_{m=0}^{k} \binom{k}{m} (-1)^{k-m} (R + 1)^m L^{k-m}`$
 
 预处理前缀幂和 $`P_r(u) = \sum_{L=1}^{u} L^r`$ 与后缀幂和 $`Q_m(v) = \sum_{R=v}^{n} (R+1)^m`$。对固定的已激活 $`j \le p`$，左端点取遍 $`1 \le L \le j`$、右端点取遍 $`p \le R \le n`$；对 $`j > p`$，左端点取遍 $`1 \le L \le p`$、右端点取遍 $`j \le R \le n`$。合并后每个 $`p`$ 的总贡献成为如下卷积：
 
 *Precompute the prefix power sums $`P_r(u) = \sum_{L=1}^{u} L^r`$ and the suffix power sums $`Q_m(v) = \sum_{R=v}^{n} (R+1)^m`$. For a fixed activated $`j \le p`$, the left endpoint ranges over $`1 \le L \le j`$ and the right endpoint over $`p \le R \le n`$; for $`j > p`$, the left endpoint ranges over $`1 \le L \le p`$ and the right endpoint over $`j \le R \le n`$. Collecting terms, the total contribution for each $`p`$ becomes the following convolution:*
 
-```math
-\mathrm{ans}_k[p] = \sum_{m=0}^{k} \binom{k}{m} (-1)^{k-m} \left( Q_m(p) \sum_{\text{active } j \le p} P_{k-m}(j) + P_{k-m}(p) \sum_{\text{active } j > p} Q_m(j) \right)
-```
+> $`\displaystyle \mathrm{ans}_k[p] = \sum_{m=0}^{k} \binom{k}{m} (-1)^{k-m} \left( Q_m(p) \sum_{\text{active } j \le p} P_{k-m}(j) + P_{k-m}(p) \sum_{\text{active } j > p} Q_m(j) \right)`$
 
 只需 $`2(k+1)`$ 棵**树状数组（Fenwick tree / BIT）**维护单点加与前缀和，无需带多项式懒标记的线段树。总时间复杂度为 $`O((k+1)\, n \log n)`$，空间复杂度为 $`O((k+1)\, n)`$。
 
@@ -772,9 +770,7 @@ $`X`$ 服从**泊松二项分布（Poisson binomial distribution）**，其概�
 
 *$`X`$ follows the **Poisson binomial distribution**, whose probability generating function is*
 
-```math
-F(x) = \prod_{i=1}^{n} \big((1 - p_i) + p_i x\big)
-```
+> $`\displaystyle F(x) = \prod_{i=1}^{n} \big((1 - p_i) + p_i x\big)`$
 
 其中 $`[x^k] F(x)`$ 就是 $`X = k`$ 的概率，所有运算都在模 $`998244353`$ 下进行。
 
@@ -833,12 +829,12 @@ $`W_m`$ 按如下规则递归确定。记 $`W_0`$ 为空序列。对 $`i \ge 1`$
 *$`W_m`$ is determined recursively as follows. Let $`W_0`$ be the empty sequence. For $`i \ge 1`$, set $`c_i = \texttt{V}`$ if $`s_i = \texttt{L}`$ and $`c_i = \texttt{M}`$ if $`s_i = \texttt{R}`$; then*
 
 ```math
-W_i = W_{i-1} \;+\; c_i \;+\; \overline{\operatorname{rev}(W_{i-1})},
+W_i = W_{i-1} \;+\; c_i \;+\; \overline{\mathrm{rev}(W_{i-1})},
 ```
 
-其中 $`+`$ 表示序列拼接，$`\operatorname{rev}`$ 表示逆序，$`\overline{W}`$ 表示把每个 `M` 换成 `V`、每个 `V` 换成 `M`。
+其中 $`+`$ 表示序列拼接，$`\mathrm{rev}`$ 表示逆序，$`\overline{W}`$ 表示把每个 `M` 换成 `V`、每个 `V` 换成 `M`。
 
-*where $`+`$ denotes concatenation, $`\operatorname{rev}`$ denotes reversal, and $`\overline{W}`$ denotes replacing every `M` by `V` and every `V` by `M`.*
+*where $`+`$ denotes concatenation, $`\mathrm{rev}`$ denotes reversal, and $`\overline{W}`$ denotes replacing every `M` by `V` and every `V` by `M`.*
 
 - **Level 1**：给定折叠咒语与位置 $`k`$，输出 $`W_m`$ 的第 $`k`$ 道折痕。
 - *Level 1: given the folding incantation and a position $`k`$, print the $`k`$-th crease of $`W_m`$.*
@@ -1057,9 +1053,7 @@ Level 1 中，两条路径分别从 $`A_1`$ 到 $`B_1`$、从 $`A_2`$ 到 $`B_2`
 - **Level 2B（奇素数下的积和式：Ryser 容斥与格雷码，$`O(k \cdot 2^k)`$）**：模数换成奇素数 $`998244353`$ 后，$`-1 \neq +1`$，相交抵消不再成立。使用 **Ryser 公式**
 - *Level 2B (permanent modulo an odd prime: Ryser inclusion-exclusion and Gray code, $`O(k \cdot 2^k)`$): once the modulus is the odd prime $`998244353`$, $`-1 \neq +1`$ and the cancellation of crossings no longer holds. Use **Ryser's formula***
 
-```math
-\mathrm{perm}(M) = (-1)^k \sum_{S \subseteq \{1, \dots, k\}} (-1)^{\lvert S \rvert} \prod_{i=1}^{k} \sum_{j \in S} M_{i,j}
-```
+> $`\displaystyle \mathrm{perm}(M) = (-1)^k \sum_{S \subseteq \{1, \dots, k\}} (-1)^{\lvert S \rvert} \prod_{i=1}^{k} \sum_{j \in S} M_{i,j}`$
 
 并按格雷码顺序枚举子集 $`S`$，每次只改变一列，从而用 $`O(k)`$ 时间完成一次增量更新。这样就把朴素的 $`O(k! \cdot k)`$ 枚举降为 $`O(k \cdot 2^k)`$。
 
